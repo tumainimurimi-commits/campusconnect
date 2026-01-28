@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Found Item | Lost & Found Campus</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- MARQUEE -->
+    <div class="disclaimer-marquee">
+        <span>⚠ CONTACT DETAILS SHARED ARE STRICTLY FOR ITEM RETURN PURPOSES ONLY ⚠</span>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Report Found Item</h1>
+        <p>Help return lost items to their owners</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="lost.html">Post Lost Item</a>
+        <a href="announcement.html">Announcements</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="form-container">
+            <h2>Found Item Details</h2>
+            
+            <!-- IMAGE UPLOAD -->
+            <div class="image-upload-section">
+                <h3>Upload Images (Max 2)</h3>
+                <div class="image-slots">
+                    <div class="image-box" id="slot1">
+                        <div class="placeholder">Click to add image</div>
+                        <button class="remove-btn" onclick="removeImage(0)">×</button>
+                    </div>
+                    <div class="image-box" id="slot2">
+                        <div class="placeholder">Click to add image</div>
+                        <button class="remove-btn" onclick="removeImage(1)">×</button>
+                    </div>
+                </div>
+                <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
+            </div>
+
+            <!-- FORM -->
+            <form id="foundForm">
+                <div class="form-group">
+                    <label for="itemName">Item Name *</label>
+                    <input type="text" id="itemName" required placeholder="Describe what you found">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="documents">Documents</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="stationery">Stationery</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" required 
+                        placeholder="Detailed description of the found item"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location Found *</label>
+                    <input type="text" id="location" required 
+                        placeholder="Where did you find this item?">
+                </div>
+
+                <div class="form-group">
+                    <label for="dateFound">Date Found *</label>
+                    <input type="date" id="dateFound" required max="<?php echo date('Y-m-d'); ?>">
+                </div>
+
+                <div class="form-group">
+                    <label for="contact">Your Contact Information *</label>
+                    <input type="text" id="contact" required 
+                        placeholder="Phone number or email address">
+                    <small class="hint">Will be partially hidden for privacy</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="storageLocation">Current Storage Location</label>
+                    <input type="text" id="storageLocation" 
+                        placeholder="Where is the item currently kept?">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="window.location.href='index.html'">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Submit Found Item Report
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- SUBMITTED ITEMS -->
+        <div class="submitted-items">
+            <h2>Recently Found Items</h2>
+            <div id="foundItemsList"></div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Lost & Found Campus | Kirinyaga University</p>
+    </footer>
+
+    <!-- NOTIFICATION AREA -->
+    <div id="notification-area"></div>
+
+    <!-- SCRIPTS -->
+    <script src="js/main.js"></script>
+    <script src="js/found.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Campus | Kirinyaga University</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- TOP DISCLAIMER -->
+    <div class="disclaimer">
+        ⚠ USERS ARE RESPONSIBLE FOR THEIR POSTS; THE SITE IS NOT LIABLE FOR ANY LOSSES OR DISPUTES ⚠
+    </div>
+
+    <!-- MARQUEE -->
+    <div class="privacy-marquee">
+        <span>⚠ WARNING: CONTACT DETAILS POSTED HERE ARE STRICTLY FOR ITEM RECOVERY PURPOSES ⚠</span>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Lost & Found Campus Items</h1>
+        <p>Kirinyaga University – Recover lost items</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="lost.html">Post Lost Item</a>
+        <a href="found.html">Post Found Item</a>
+        <a href="announcement.html">Announcements</a>
+    </nav>
+
+    <!-- SEARCH BAR -->
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search items by name, description, or location...">
+        <button onclick="searchItems()">Search</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <h2>LOST ITEMS</h2>
+        <div id="lost-list" class="items-grid"></div>
+
+        <h2>FOUND ITEMS</h2>
+        <div id="found-list" class="items-grid"></div>
+
+        <h2>ANNOUNCEMENTS</h2>
+        <div id="announcement-list"></div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Lost & Found Campus Items | Kirinyaga University</p>
+        <div class="footer-links">
+            <button onclick="exportData()" class="btn-secondary">Export Data</button>
+            <button onclick="clearAllData()" class="btn-danger">Clear All Data</button>
+        </div>
+    </footer>
+
+    <!-- NOTIFICATION AREA -->
+    <div id="notification-area"></div>
+
+    <!-- SCRIPTS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Load items on page load
+        window.onload = function() {
+            displayItems("lostItems", "lost-list");
+            displayItems("foundItems", "found-list");
+            displayAnnouncements("announcement-list");
+            
+            // Setup search
+            document.getElementById('searchInput').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') searchItems();
+            });
+        };
+
+        // Search function
+        function searchItems() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            
+            // Search in lost items
+            const lostItems = JSON.parse(localStorage.getItem('lostItems')) || [];
+            const foundItems = JSON.parse(localStorage.getItem('foundItems')) || [];
+            
+            // Filter items
+            const filteredLost = lostItems.filter(item => 
+                item.name.toLowerCase().includes(query) ||
+                item.description.toLowerCase().includes(query) ||
+                item.location.toLowerCase().includes(query)
+            );
+            
+            const filteredFound = foundItems.filter(item => 
+                item.name.toLowerCase().includes(query) ||
+                item.description.toLowerCase().includes(query) ||
+                item.location.toLowerCase().includes(query)
+            );
+            
+            // Display filtered results
+            displayFilteredItems(filteredLost, "lost-list");
+            displayFilteredItems(filteredFound, "found-list");
+        }
+
+        function displayFilteredItems(items, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            if (items.length === 0) {
+                container.innerHTML = '<div class="card"><p>No items found</p></div>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            items.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "card";
+                
+                let imagesHTML = "";
+                if(item.images && item.images.length > 0){
+                    imagesHTML = `<div class="image-row">${item.images.map(img => `<img src="${img}" alt="Item image">`).join("")}</div>`;
+                }
+                
+                // Mask contact for privacy
+                const maskedContact = maskContact(item.contact);
+                
+                card.innerHTML = `
+                    <h3>${item.name}</h3>
+                    <p><strong>Description:</strong> ${item.description}</p>
+                    <p><strong>Location:</strong> ${item.location}</p>
+                    <p><strong>Date:</strong> ${item.date}</p>
+                    <p><strong>Contact:</strong> ${maskedContact}</p>
+                    ${imagesHTML}
+                    ${item.resolved ? `<div class="status resolved">✅ Resolved</div>` : ''}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function clearAllData() {
+            if (confirm("Are you sure you want to delete ALL data? This cannot be undone!")) {
+                localStorage.removeItem('lostItems');
+                localStorage.removeItem('foundItems');
+                localStorage.removeItem('announcements');
+                
+                displayItems("lostItems", "lost-list");
+                displayItems("foundItems", "found-list");
+                displayAnnouncements("announcement-list");
+                
+                showNotification('All data cleared successfully!', 'success');
+            }
+        }
+    </script>
+</body>
+</html>

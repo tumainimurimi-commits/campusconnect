@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Announcements | Lost & Found</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- MARQUEE -->
+    <div class="disclaimer-marquee">
+        <span>⚠ ALL ANNOUNCEMENTS ARE FOR INFORMATION PURPOSES ONLY ⚠</span>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Campus Announcements</h1>
+        <p>Official and community notices</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="lost.html">Post Lost Item</a>
+        <a href="found.html">Post Found Item</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- ANNOUNCEMENT FORM -->
+        <div class="form-container">
+            <h2>Create New Announcement</h2>
+            <form id="announcementForm">
+                <div class="form-group">
+                    <label for="announcementTitle">Title *</label>
+                    <input type="text" id="announcementTitle" required 
+                        placeholder="Enter announcement title">
+                </div>
+
+                <div class="form-group">
+                    <label for="announcementDescription">Description *</label>
+                    <textarea id="announcementDescription" required 
+                        placeholder="Detailed announcement content"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="announcementType">Announcement Type *</label>
+                    <select id="announcementType" required>
+                        <option value="">Select Type</option>
+                        <option value="official">Official Notice</option>
+                        <option value="event">Event</option>
+                        <option value="warning">Warning/Alert</option>
+                        <option value="general">General Information</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="announcementImage">Image (Optional)</label>
+                    <div class="image-upload-single">
+                        <div class="image-box" id="imageSlot">
+                            <div class="placeholder">Click to add image</div>
+                            <button class="remove-btn" onclick="removePosterImage()">×</button>
+                        </div>
+                        <input type="file" id="announcementImage" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="expiryDate">Expiry Date (Optional)</label>
+                    <input type="date" id="expiryDate" 
+                        min="<?php echo date('Y-m-d'); ?>">
+                    <small class="hint">Announcement will be hidden after this date</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="clearAnnouncementForm()">
+                        Clear Form
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Post Announcement
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ANNOUNCEMENTS LIST -->
+        <div class="announcements-container">
+            <h2>Recent Announcements</h2>
+            <div id="announcementsList"></div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Lost & Found Campus | Kirinyaga University</p>
+        <div class="footer-links">
+            <button onclick="exportAnnouncements()" class="btn-secondary">Export Announcements</button>
+        </div>
+    </footer>
+
+    <!-- NOTIFICATION AREA -->
+    <div id="notification-area"></div>
+
+    <!-- SCRIPTS -->
+    <script src="js/main.js"></script>
+    <script src="js/announcement.js"></script>
+</body>
+</html>
