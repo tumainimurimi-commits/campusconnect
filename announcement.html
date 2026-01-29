@@ -1,108 +1,672 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Announcements | Lost & Found</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Announcements | Kirinyaga University</title>
+<style>
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+body { 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+  background-color: #f5f7fa; 
+  line-height: 1.6;
+}
+
+/* Warning Banner */
+.warning-banner {
+  background-color: #000;
+  color: #ffeb3b;
+  text-align: center;
+  font-weight: bold;
+  padding: 10px 5px;
+  font-size: 14px;
+}
+
+/* Header */
+.page-header {
+  background: linear-gradient(135deg, #006400 0%, #008000 100%);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  box-shadow: 0 4px 12px rgba(0, 100, 0, 0.2);
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Navigation */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background-color: #000080;
+  padding: 12px 15px;
+  gap: 12px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: white;
+  background-color: #006400;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.nav-link:hover {
+  background-color: #004d00;
+  transform: translateY(-2px);
+}
+
+/* Main Content */
+.page-content {
+  max-width: 900px;
+  width: 95%;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+
+/* Form Container */
+.form-container {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  margin-bottom: 40px;
+}
+
+.form-container h2 {
+  color: #000080;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #006400;
+  font-size: 1.6rem;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.3s;
+  font-family: inherit;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #006400;
+  box-shadow: 0 0 0 3px rgba(0, 100, 0, 0.1);
+}
+
+.form-textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* Image Upload */
+.image-upload-area {
+  margin: 25px 0;
+  border: 3px dashed #ddd;
+  border-radius: 10px;
+  padding: 25px;
+  text-align: center;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.image-upload-area:hover {
+  border-color: #006400;
+  background-color: #e9f7e9;
+}
+
+.image-upload-area.has-image {
+  border-style: solid;
+  border-color: #006400;
+  padding: 15px;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+}
+
+.upload-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  color: #006400;
+}
+
+.upload-text {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.upload-subtext {
+  font-size: 14px;
+  color: #888;
+}
+
+.uploaded-image {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.remove-image-btn {
+  background: #d32f2f;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.remove-image-btn:hover {
+  background: #b71c1c;
+}
+
+/* Submit Button */
+.submit-button {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #006400 0%, #008000 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 100, 0, 0.3);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+/* Announcements Section */
+.announcements-section {
+  margin-top: 50px;
+}
+
+.section-title {
+  color: #006400;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #000080;
+}
+
+.announcements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Announcement Card */
+.announcement-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border-top: 5px solid #006400;
+}
+
+.announcement-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.announcement-title {
+  color: #000080;
+  font-size: 1.5rem;
+  margin: 0;
+  flex: 1;
+  min-width: 250px;
+}
+
+.announcement-time {
+  color: #666;
+  font-size: 14px;
+  background: #f0f0f0;
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.announcement-content {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.announcement-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 2px solid #eee;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 50px 25px;
+  color: #666;
+  background: #f9f9f9;
+  border-radius: 12px;
+  border: 2px dashed #ccc;
+  font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 1.6rem;
+  }
+  
+  .nav-link {
+    padding: 9px 15px;
+    font-size: 14px;
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+  }
+  
+  .form-container {
+    padding: 20px;
+  }
+  
+  .announcement-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .announcement-title {
+    min-width: 100%;
+  }
+  
+  .announcement-content {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    padding: 20px 10px;
+  }
+  
+  .page-header h1 {
+    font-size: 1.4rem;
+  }
+  
+  .nav-link {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-width: 100px;
+  }
+  
+  .form-container {
+    padding: 18px;
+  }
+  
+  .image-upload-area {
+    padding: 20px;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .announcement-card {
+    padding: 20px;
+  }
+  
+  .warning-banner {
+    font-size: 12px;
+  }
+}
+</style>
 </head>
 <body>
-    <!-- MARQUEE -->
-    <div class="disclaimer-marquee">
-        <span>⚠ ALL ANNOUNCEMENTS ARE FOR INFORMATION PURPOSES ONLY ⚠</span>
+<!-- Warning Banner -->
+<div class="warning-banner">
+  ⚠ ALL ANNOUNCEMENTS ARE FOR INFORMATION PURPOSES ONLY ⚠
+</div>
+
+<!-- Header -->
+<header class="page-header">
+  <h1>Campus Announcements</h1>
+  <p>Official notices and community updates</p>
+</header>
+
+<!-- Navigation -->
+<nav class="main-nav">
+  <a href="index.html" class="nav-link">🏠 Home</a>
+  <a href="lost.html" class="nav-link">📝 Post Lost Item</a>
+  <a href="found.html" class="nav-link">🔍 Post Found Item</a>
+</nav>
+
+<!-- Main Content -->
+<main class="page-content">
+  <!-- Announcement Form -->
+  <section class="form-container">
+    <h2>📢 Create New Announcement</h2>
+    
+    <form id="announcementForm">
+      <div class="form-group">
+        <label class="form-label" for="announcementTitle">Title *</label>
+        <input type="text" id="announcementTitle" class="form-input" 
+               placeholder="Enter announcement title" 
+               required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="announcementContent">Content *</label>
+        <textarea id="announcementContent" class="form-textarea" 
+                  placeholder="Enter announcement details and information" 
+                  required></textarea>
+      </div>
+
+      <!-- Image Upload -->
+      <div class="form-group">
+        <label class="form-label">Announcement Image (Optional)</label>
+        <div class="image-upload-area" id="imageUploadArea" onclick="triggerImageUpload()">
+          <div class="upload-placeholder" id="uploadPlaceholder">
+            <div class="upload-icon">🖼️</div>
+            <div class="upload-text">Click to upload an image</div>
+            <div class="upload-subtext">Optional - Max size: 5MB</div>
+          </div>
+        </div>
+        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+      </div>
+
+      <button type="submit" class="submit-button">
+        📤 Publish Announcement
+      </button>
+    </form>
+  </section>
+
+  <!-- Posted Announcements -->
+  <section class="announcements-section">
+    <h2 class="section-title">📋 Recent Announcements</h2>
+    <div class="announcements-list" id="announcementsList">
+      <!-- Announcements will be displayed here by JavaScript -->
     </div>
+  </section>
+</main>
 
-    <!-- HEADER -->
-    <header>
-        <h1>Campus Announcements</h1>
-        <p>Official and community notices</p>
-    </header>
+<script>
+// Global variables
+let announcementImage = null;
+const imageInput = document.getElementById('imageInput');
+const imageUploadArea = document.getElementById('imageUploadArea');
+const uploadPlaceholder = document.getElementById('uploadPlaceholder');
 
-    <!-- NAVIGATION -->
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="lost.html">Post Lost Item</a>
-        <a href="found.html">Post Found Item</a>
-    </nav>
+// Initialize the page
+document.addEventListener('DOMContentLoaded', () => {
+  displayAnnouncements();
+});
 
-    <!-- MAIN CONTENT -->
-    <main>
-        <!-- ANNOUNCEMENT FORM -->
-        <div class="form-container">
-            <h2>Create New Announcement</h2>
-            <form id="announcementForm">
-                <div class="form-group">
-                    <label for="announcementTitle">Title *</label>
-                    <input type="text" id="announcementTitle" required 
-                        placeholder="Enter announcement title">
-                </div>
+// Trigger image upload
+function triggerImageUpload() {
+  imageInput.click();
+}
 
-                <div class="form-group">
-                    <label for="announcementDescription">Description *</label>
-                    <textarea id="announcementDescription" required 
-                        placeholder="Detailed announcement content"></textarea>
-                </div>
+// Handle image selection
+imageInput.addEventListener('change', function(e) {
+  const files = Array.from(e.target.files);
+  
+  if (files.length > 0) {
+    const file = files[0];
+    
+    // Check file size (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Image size should be less than 5MB');
+      imageInput.value = '';
+      return;
+    }
+    
+    // Check file type
+    if (!file.type.startsWith('image/')) {
+      alert('Please select an image file');
+      imageInput.value = '';
+      return;
+    }
+    
+    // Preview image
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      announcementImage = event.target.result;
+      displayUploadedImage();
+    };
+    reader.readAsDataURL(file);
+  }
+  
+  imageInput.value = '';
+});
 
-                <div class="form-group">
-                    <label for="announcementType">Announcement Type *</label>
-                    <select id="announcementType" required>
-                        <option value="">Select Type</option>
-                        <option value="official">Official Notice</option>
-                        <option value="event">Event</option>
-                        <option value="warning">Warning/Alert</option>
-                        <option value="general">General Information</option>
-                    </select>
-                </div>
+// Display uploaded image preview
+function displayUploadedImage() {
+  imageUploadArea.classList.add('has-image');
+  imageUploadArea.innerHTML = '';
+  
+  // Create image element
+  const img = document.createElement('img');
+  img.src = announcementImage;
+  img.className = 'uploaded-image';
+  img.alt = 'Announcement image';
+  
+  // Create remove button
+  const removeBtn = document.createElement('button');
+  removeBtn.type = 'button';
+  removeBtn.className = 'remove-image-btn';
+  removeBtn.textContent = 'Remove Image';
+  removeBtn.onclick = function(e) {
+    e.stopPropagation();
+    announcementImage = null;
+    imageUploadArea.classList.remove('has-image');
+    imageUploadArea.innerHTML = `
+      <div class="upload-placeholder" id="uploadPlaceholder">
+        <div class="upload-icon">🖼️</div>
+        <div class="upload-text">Click to upload an image</div>
+        <div class="upload-subtext">Optional - Max size: 5MB</div>
+      </div>
+    `;
+  };
+  
+  imageUploadArea.appendChild(img);
+  imageUploadArea.appendChild(removeBtn);
+}
 
-                <div class="form-group">
-                    <label for="announcementImage">Image (Optional)</label>
-                    <div class="image-upload-single">
-                        <div class="image-box" id="imageSlot">
-                            <div class="placeholder">Click to add image</div>
-                            <button class="remove-btn" onclick="removePosterImage()">×</button>
-                        </div>
-                        <input type="file" id="announcementImage" accept="image/*" style="display: none;">
-                    </div>
-                </div>
+// Handle form submission
+document.getElementById('announcementForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  // Get form values
+  const title = document.getElementById('announcementTitle').value.trim();
+  const content = document.getElementById('announcementContent').value.trim();
+  
+  // Validate form
+  if (!title || !content) {
+    alert('Please fill in all required fields');
+    return;
+  }
+  
+  // Prepare announcement data
+  const announcement = {
+    id: Date.now(), // Unique ID based on timestamp
+    title: title,
+    content: content,
+    image: announcementImage,
+    timestamp: new Date().toISOString(),
+    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    datePosted: new Date().toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    }),
+    formattedDate: new Date().toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    })
+  };
+  
+  // Save to localStorage
+  saveAnnouncement(announcement);
+  
+  // Reset form
+  this.reset();
+  announcementImage = null;
+  imageUploadArea.classList.remove('has-image');
+  imageUploadArea.innerHTML = `
+    <div class="upload-placeholder" id="uploadPlaceholder">
+      <div class="upload-icon">🖼️</div>
+      <div class="upload-text">Click to upload an image</div>
+      <div class="upload-subtext">Optional - Max size: 5MB</div>
+    </div>
+  `;
+  
+  // Show success message
+  alert('✅ Announcement published successfully!');
+  
+  // Refresh displayed announcements
+  displayAnnouncements();
+});
 
-                <div class="form-group">
-                    <label for="expiryDate">Expiry Date (Optional)</label>
-                    <input type="date" id="expiryDate" 
-                        min="<?php echo date('Y-m-d'); ?>">
-                    <small class="hint">Announcement will be hidden after this date</small>
-                </div>
+// Save announcement to localStorage
+function saveAnnouncement(announcement) {
+  const announcements = JSON.parse(localStorage.getItem('announcements')) || [];
+  announcements.unshift(announcement); // Add new announcement at beginning
+  localStorage.setItem('announcements', JSON.stringify(announcements));
+}
 
-                <div class="form-actions">
-                    <button type="button" class="btn-secondary" onclick="clearAnnouncementForm()">
-                        Clear Form
-                    </button>
-                    <button type="submit" class="btn-primary">
-                        Post Announcement
-                    </button>
-                </div>
-            </form>
-        </div>
+// Display announcements from localStorage
+function displayAnnouncements() {
+  const container = document.getElementById('announcementsList');
+  const announcements = JSON.parse(localStorage.getItem('announcements')) || [];
+  
+  if (announcements.length === 0) {
+    container.innerHTML = `
+      <div class="empty-message">
+        <p>No announcements yet. Be the first to post one!</p>
+      </div>
+    `;
+    return;
+  }
+  
+  // Clear container
+  container.innerHTML = '';
+  
+  // Display each announcement
+  announcements.forEach(announcement => {
+    const announcementCard = document.createElement('div');
+    announcementCard.className = 'announcement-card';
+    
+    // Format time ago
+    const timeAgo = getTimeAgo(announcement.timestamp);
+    
+    // Create image HTML if available
+    let imageHTML = '';
+    if (announcement.image) {
+      imageHTML = `
+        <img src="${announcement.image}" class="announcement-image" alt="Announcement image" loading="lazy">
+      `;
+    }
+    
+    announcementCard.innerHTML = `
+      <div class="announcement-header">
+        <h3 class="announcement-title">${announcement.title}</h3>
+        <span class="announcement-time">${timeAgo}</span>
+      </div>
+      
+      ${imageHTML}
+      
+      <div class="announcement-content">
+        ${announcement.content.replace(/\n/g, '<br>')}
+      </div>
+      
+      <div class="announcement-time" style="margin-top: 15px; font-size: 13px;">
+        📅 Published on ${announcement.datePosted} at ${announcement.time}
+      </div>
+    `;
+    
+    container.appendChild(announcementCard);
+  });
+}
 
-        <!-- ANNOUNCEMENTS LIST -->
-        <div class="announcements-container">
-            <h2>Recent Announcements</h2>
-            <div id="announcementsList"></div>
-        </div>
-    </main>
-
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2026 Lost & Found Campus | Kirinyaga University</p>
-        <div class="footer-links">
-            <button onclick="exportAnnouncements()" class="btn-secondary">Export Announcements</button>
-        </div>
-    </footer>
-
-    <!-- NOTIFICATION AREA -->
-    <div id="notification-area"></div>
-
-    <!-- SCRIPTS -->
-    <script src="js/main.js"></script>
-    <script src="js/announcement.js"></script>
+// Helper function to calculate time ago
+function getTimeAgo(timestamp) {
+  const now = new Date();
+  const past = new Date(timestamp);
+  const diffMs = now - past;
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+  
+  if (diffMins < 1) return 'Just now';
+  if (diffMins < 60) return `${diffMins} min${diffMins !== 1 ? 's' : ''} ago`;
+  if (diffHours < 24) return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
+  if (diffDays < 7) return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
+  
+  return past.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric'
+  });
+}
+</script>
 </body>
 </html>
