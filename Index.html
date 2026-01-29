@@ -1,154 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lost & Found Campus | Kirinyaga University</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost & Found Campus | Kirinyaga University</title>
+<style>
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+body { 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+  background-color: #f5f7fa; 
+  line-height: 1.6;
+}
+
+/* Top Warning */
+.warning-banner {
+  background-color: #d61d1d;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  padding: 10px 5px;
+  font-size: 14px;
+}
+
+/* Marquee */
+.marquee-container {
+  background-color: #000;
+  color: #ffeb3b;
+  padding: 8px 0;
+  overflow: hidden;
+}
+
+.marquee-content {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+
+/* Header */
+.site-header {
+  background: linear-gradient(135deg, #006400 0%, #008000 100%);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  box-shadow: 0 4px 12px rgba(0, 100, 0, 0.2);
+}
+
+.site-header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.site-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Navigation */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background-color: #000080;
+  padding: 12px 15px;
+  gap: 12px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: white;
+  background-color: #006400;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.nav-link:hover {
+  background-color: #004d00;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Content */
+.main-content {
+  max-width: 1200px;
+  width: 95%;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+
+.section-title {
+  color: #006400;
+  margin: 35px 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #000080;
+  font-size: 1.8rem;
+}
+
+/* Cards */
+.item-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid #006400;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.item-card h3 {
+  color: #000080;
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+}
+
+.item-card p {
+  margin: 8px 0;
+  color: #444;
+  font-size: 15px;
+}
+
+.item-card .meta-info {
+  color: #666;
+  font-size: 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+/* Images */
+.image-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.image-gallery img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  transition: transform 0.3s ease;
+}
+
+.image-gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  background: #f9f9f9;
+  border-radius: 12px;
+  border: 2px dashed #ccc;
+}
+
+.empty-state p {
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+/* Footer */
+.site-footer {
+  background-color: #000080;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 50px;
+}
+
+.site-footer p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* View All Link */
+.view-all-link {
+  display: inline-block;
+  text-align: center;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #f0f0f0;
+  border-radius: 6px;
+  color: #006400;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.view-all-link:hover {
+  background: #e0e0e0;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.status-lost {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+.status-found {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .site-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .site-header p {
+    font-size: 1rem;
+  }
+  
+  .nav-link {
+    padding: 8px 14px;
+    font-size: 14px;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+  }
+  
+  .main-nav {
+    gap: 8px;
+  }
+  
+  .item-card {
+    padding: 18px;
+  }
+  
+  .image-gallery img {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+    margin: 25px 0 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 20px 10px;
+  }
+  
+  .site-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .nav-link {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-width: 110px;
+  }
+  
+  .item-card h3 {
+    font-size: 1.2rem;
+  }
+  
+  .item-card p {
+    font-size: 14px;
+  }
+  
+  .image-gallery img {
+    width: 85px;
+    height: 85px;
+  }
+  
+  .warning-banner,
+  .marquee-container {
+    font-size: 12px;
+  }
+}
+
+/* Animation for new items */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.item-card {
+  animation: fadeInUp 0.5s ease-out;
+}
+</style>
 </head>
 <body>
-    <!-- TOP DISCLAIMER -->
-    <div class="disclaimer">
-        ⚠ USERS ARE RESPONSIBLE FOR THEIR POSTS; THE SITE IS NOT LIABLE FOR ANY LOSSES OR DISPUTES ⚠
-    </div>
+<!-- Warning Banner -->
+<div class="warning-banner">
+  ⚠ USERS ARE RESPONSIBLE FOR THEIR POSTS; THE SITE IS NOT LIABLE FOR ANY LOSSES OR DISPUTES ⚠
+</div>
 
-    <!-- MARQUEE -->
-    <div class="privacy-marquee">
-        <span>⚠ WARNING: CONTACT DETAILS POSTED HERE ARE STRICTLY FOR ITEM RECOVERY PURPOSES ⚠</span>
-    </div>
+<!-- Marquee -->
+<div class="marquee-container">
+  <div class="marquee-content">
+    ⚠ WARNING: CONTACT DETAILS POSTED HERE ARE STRICTLY FOR ITEM RECOVERY PURPOSES ⚠
+  </div>
+</div>
 
-    <!-- HEADER -->
-    <header>
-        <h1>Lost & Found Campus Items</h1>
-        <p>Kirinyaga University – Recover lost items</p>
-    </header>
+<!-- Header -->
+<header class="site-header">
+  <h1>Lost & Found Campus Items</h1>
+  <p>Kirinyaga University – Helping You Recover Lost Items</p>
+</header>
 
-    <!-- NAVIGATION -->
-    <nav>
-        <a href="lost.html">Post Lost Item</a>
-        <a href="found.html">Post Found Item</a>
-        <a href="announcement.html">Announcements</a>
-    </nav>
+<!-- Navigation -->
+<nav class="main-nav">
+  <a href="lost.html" class="nav-link">📝 Post Lost Item</a>
+  <a href="found.html" class="nav-link">🔍 Post Found Item</a>
+  <a href="announcement.html" class="nav-link">📢 Campus Announcements</a>
+</nav>
 
-    <!-- SEARCH BAR -->
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search items by name, description, or location...">
-        <button onclick="searchItems()">Search</button>
-    </div>
+<!-- Main Content -->
+<main class="main-content">
+  <h2 class="section-title">📦 Recently Lost Items</h2>
+  <div id="lost-list"></div>
 
-    <!-- MAIN CONTENT -->
-    <main>
-        <h2>LOST ITEMS</h2>
-        <div id="lost-list" class="items-grid"></div>
+  <h2 class="section-title">🔍 Recently Found Items</h2>
+  <div id="found-list"></div>
 
-        <h2>FOUND ITEMS</h2>
-        <div id="found-list" class="items-grid"></div>
+  <h2 class="section-title">📢 Latest Announcements</h2>
+  <div id="announcement-list"></div>
+</main>
 
-        <h2>ANNOUNCEMENTS</h2>
-        <div id="announcement-list"></div>
-    </main>
+<!-- Footer -->
+<footer class="site-footer">
+  <p>&copy; 2026 Lost & Found Campus System | Kirinyaga University</p>
+</footer>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2026 Lost & Found Campus Items | Kirinyaga University</p>
-        <div class="footer-links">
-            <button onclick="exportData()" class="btn-secondary">Export Data</button>
-            <button onclick="clearAllData()" class="btn-danger">Clear All Data</button>
+<script>
+// Helper function to get data from localStorage
+function getStorageData(key) {
+  try {
+    const data = localStorage.getItem(key);
+    return data ? JSON.parse(data) : [];
+  } catch (error) {
+    console.error('Error reading from localStorage:', error);
+    return [];
+  }
+}
+
+// Format timestamp to readable format
+function formatDateTime(timestamp) {
+  if (!timestamp) return 'Recently';
+  
+  try {
+    const date = new Date(timestamp);
+    if (isNaN(date.getTime())) return 'Invalid date';
+    
+    const now = new Date();
+    const diffMs = now - date;
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+    
+    if (diffMins < 1) return 'Just now';
+    if (diffMins < 60) {
+      return `${diffMins} minute${diffMins !== 1 ? 's' : ''} ago`;
+    } else if (diffHours < 24) {
+      return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
+    } else if (diffDays < 7) {
+      return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
+    } else {
+      return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+  } catch (e) {
+    return 'Recently';
+  }
+}
+
+// Display items on homepage
+function displayItems(key, containerId, type) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  
+  const items = getStorageData(key);
+  
+  if (items.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <p>No ${type} items posted yet. Be the first to post!</p>
+      </div>
+    `;
+    return;
+  }
+  
+  // Show only latest 5 items
+  const recentItems = items.slice(0, 5);
+  
+  container.innerHTML = '';
+  
+  recentItems.forEach((item, index) => {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    card.style.animationDelay = `${index * 0.1}s`;
+    
+    // Create images HTML
+    let imagesHTML = '';
+    if (item.images && item.images.length > 0) {
+      imagesHTML = `
+        <div class="image-gallery">
+          ${item.images.map(img => `<img src="${img}" alt="Item image" loading="lazy">`).join('')}
         </div>
-    </footer>
+      `;
+    }
+    
+    // Status badge
+    const statusBadge = type === 'lost' ? 
+      '<span class="status-badge status-lost">LOST</span>' : 
+      '<span class="status-badge status-found">FOUND</span>';
+    
+    // Create card content
+    card.innerHTML = `
+      <h3>${item.name || 'Unnamed Item'} ${statusBadge}</h3>
+      <p><strong>Description:</strong> ${item.description || 'No description provided'}</p>
+      <p><strong>Location:</strong> ${item.location || 'Location not specified'}</p>
+      <p><strong>Date:</strong> ${item.date || 'Date not specified'}</p>
+      <p><strong>Contact:</strong> <span class="contact-info">${item.contact || 'Contact not provided'}</span></p>
+      ${imagesHTML}
+      <div class="meta-info">
+        📅 Posted ${formatDateTime(item.timestamp)}
+        ${item.time ? `at ${item.time}` : ''}
+      </div>
+    `;
+    
+    container.appendChild(card);
+  });
+  
+  // Show "View All" link if there are more items
+  if (items.length > 5) {
+    const viewAllLink = document.createElement('a');
+    viewAllLink.href = key === 'lostItems' ? 'lost.html' : 'found.html';
+    viewAllLink.textContent = `View all ${items.length} ${type} items →`;
+    viewAllLink.className = 'view-all-link';
+    container.appendChild(viewAllLink);
+  }
+}
 
-    <!-- NOTIFICATION AREA -->
-    <div id="notification-area"></div>
+// Display announcements on homepage
+function displayAnnouncements(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  
+  const announcements = getStorageData('announcements');
+  
+  if (announcements.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <p>No announcements yet. Check back later for updates!</p>
+      </div>
+    `;
+    return;
+  }
+  
+  // Show only latest 3 announcements
+  const recentAnnouncements = announcements.slice(0, 3);
+  
+  container.innerHTML = '';
+  
+  recentAnnouncements.forEach((announcement, index) => {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    card.style.animationDelay = `${index * 0.1}s`;
+    
+    // Create image HTML if exists
+    let imageHTML = '';
+    if (announcement.image) {
+      imageHTML = `
+        <div class="image-gallery">
+          <img src="${announcement.image}" alt="Announcement image" loading="lazy">
+        </div>
+      `;
+    }
+    
+    // Create card content
+    card.innerHTML = `
+      <h3>${announcement.title || 'Untitled Announcement'}</h3>
+      <p>${announcement.content || announcement.description || 'No description provided'}</p>
+      ${imageHTML}
+      <div class="meta-info">
+        📅 Posted ${formatDateTime(announcement.timestamp)}
+        ${announcement.date ? `on ${announcement.date}` : ''}
+      </div>
+    `;
+    
+    container.appendChild(card);
+  });
+  
+  // Show "View All" link if there are more announcements
+  if (announcements.length > 3) {
+    const viewAllLink = document.createElement('a');
+    viewAllLink.href = 'announcement.html';
+    viewAllLink.textContent = `View all ${announcements.length} announcements →`;
+    viewAllLink.className = 'view-all-link';
+    container.appendChild(viewAllLink);
+  }
+}
 
-    <!-- SCRIPTS -->
-    <script src="js/main.js"></script>
-    <script>
-        // Load items on page load
-        window.onload = function() {
-            displayItems("lostItems", "lost-list");
-            displayItems("foundItems", "found-list");
-            displayAnnouncements("announcement-list");
-            
-            // Setup search
-            document.getElementById('searchInput').addEventListener('keyup', function(e) {
-                if (e.key === 'Enter') searchItems();
-            });
-        };
-
-        // Search function
-        function searchItems() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            
-            // Search in lost items
-            const lostItems = JSON.parse(localStorage.getItem('lostItems')) || [];
-            const foundItems = JSON.parse(localStorage.getItem('foundItems')) || [];
-            
-            // Filter items
-            const filteredLost = lostItems.filter(item => 
-                item.name.toLowerCase().includes(query) ||
-                item.description.toLowerCase().includes(query) ||
-                item.location.toLowerCase().includes(query)
-            );
-            
-            const filteredFound = foundItems.filter(item => 
-                item.name.toLowerCase().includes(query) ||
-                item.description.toLowerCase().includes(query) ||
-                item.location.toLowerCase().includes(query)
-            );
-            
-            // Display filtered results
-            displayFilteredItems(filteredLost, "lost-list");
-            displayFilteredItems(filteredFound, "found-list");
-        }
-
-        function displayFilteredItems(items, containerId) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            
-            if (items.length === 0) {
-                container.innerHTML = '<div class="card"><p>No items found</p></div>';
-                return;
-            }
-            
-            container.innerHTML = '';
-            items.forEach(item => {
-                const card = document.createElement("div");
-                card.className = "card";
-                
-                let imagesHTML = "";
-                if(item.images && item.images.length > 0){
-                    imagesHTML = `<div class="image-row">${item.images.map(img => `<img src="${img}" alt="Item image">`).join("")}</div>`;
-                }
-                
-                // Mask contact for privacy
-                const maskedContact = maskContact(item.contact);
-                
-                card.innerHTML = `
-                    <h3>${item.name}</h3>
-                    <p><strong>Description:</strong> ${item.description}</p>
-                    <p><strong>Location:</strong> ${item.location}</p>
-                    <p><strong>Date:</strong> ${item.date}</p>
-                    <p><strong>Contact:</strong> ${maskedContact}</p>
-                    ${imagesHTML}
-                    ${item.resolved ? `<div class="status resolved">✅ Resolved</div>` : ''}
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function clearAllData() {
-            if (confirm("Are you sure you want to delete ALL data? This cannot be undone!")) {
-                localStorage.removeItem('lostItems');
-                localStorage.removeItem('foundItems');
-                localStorage.removeItem('announcements');
-                
-                displayItems("lostItems", "lost-list");
-                displayItems("foundItems", "found-list");
-                displayAnnouncements("announcement-list");
-                
-                showNotification('All data cleared successfully!', 'success');
-            }
-        }
-    </script>
+// Initialize homepage when loaded
+window.addEventListener('DOMContentLoaded', () => {
+  displayItems('lostItems', 'lost-list', 'lost');
+  displayItems('foundItems', 'found-list', 'found');
+  displayAnnouncements('announcement-list');
+});
+</script>
 </body>
 </html>
