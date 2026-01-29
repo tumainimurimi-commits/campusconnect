@@ -1,129 +1,824 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Post Found Item | Lost & Found Campus</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Found Item | Kirinyaga University</title>
+<style>
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+body { 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+  background-color: #f5f7fa; 
+  line-height: 1.6;
+}
+
+/* Warning Banner */
+.warning-banner {
+  background-color: #000;
+  color: #ffeb3b;
+  text-align: center;
+  font-weight: bold;
+  padding: 10px 5px;
+  font-size: 14px;
+}
+
+/* Header */
+.page-header {
+  background: linear-gradient(135deg, #006400 0%, #008000 100%);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  box-shadow: 0 4px 12px rgba(0, 100, 0, 0.2);
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Navigation */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background-color: #000080;
+  padding: 12px 15px;
+  gap: 12px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: white;
+  background-color: #006400;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.nav-link:hover {
+  background-color: #004d00;
+  transform: translateY(-2px);
+}
+
+/* Main Content */
+.page-content {
+  max-width: 900px;
+  width: 95%;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+
+/* Form Container */
+.form-container {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  margin-bottom: 40px;
+}
+
+.form-container h2 {
+  color: #000080;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #006400;
+  font-size: 1.6rem;
+}
+
+/* Image Upload Area */
+.image-upload-area {
+  margin-bottom: 25px;
+}
+
+.upload-label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.image-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.image-slot {
+  flex: 1;
+  min-width: 150px;
+  height: 160px;
+  border: 3px dashed #006400;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-slot:hover {
+  border-color: #004d00;
+  background-color: #e9f7e9;
+}
+
+.image-slot.has-image {
+  border-style: solid;
+  border-color: #006400;
+}
+
+.image-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.remove-image {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background 0.3s;
+}
+
+.remove-image:hover {
+  background: #b71c1c;
+}
+
+.upload-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+  color: #006400;
+}
+
+.upload-text {
+  font-size: 14px;
+  text-align: center;
+  padding: 0 10px;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.3s;
+  font-family: inherit;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #006400;
+  box-shadow: 0 0 0 3px rgba(0, 100, 0, 0.1);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Submit Button */
+.submit-button {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #006400 0%, #008000 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 100, 0, 0.3);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+/* Posted Items Section */
+.posted-items-section {
+  margin-top: 50px;
+}
+
+.section-title {
+  color: #006400;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #000080;
+}
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Item Card */
+.item-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid #006400;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.item-title {
+  color: #000080;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.item-time {
+  color: #666;
+  font-size: 14px;
+  background: #f0f0f0;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.item-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.detail-item {
+  margin-bottom: 8px;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #444;
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.detail-value {
+  color: #333;
+  font-size: 15px;
+}
+
+.item-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.item-images img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  transition: transform 0.3s;
+}
+
+.item-images img:hover {
+  transform: scale(1.05);
+}
+
+.empty-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  background: #f9f9f9;
+  border-radius: 12px;
+  border: 2px dashed #ccc;
+  font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 1.6rem;
+  }
+  
+  .nav-link {
+    padding: 9px 15px;
+    font-size: 14px;
+    flex: 1;
+    min-width: 110px;
+    text-align: center;
+  }
+  
+  .form-container {
+    padding: 20px;
+  }
+  
+  .image-slot {
+    min-width: calc(50% - 8px);
+    height: 140px;
+  }
+  
+  .item-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .item-images img {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .detail-item {
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    padding: 20px 10px;
+  }
+  
+  .page-header h1 {
+    font-size: 1.4rem;
+  }
+  
+  .nav-link {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-width: 100px;
+  }
+  
+  .form-container {
+    padding: 18px;
+  }
+  
+  .image-slot {
+    min-width: 100%;
+    height: 130px;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .item-images img {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .warning-banner {
+    font-size: 12px;
+  }
+}
+</style>
 </head>
 <body>
-    <!-- MARQUEE -->
-    <div class="disclaimer-marquee">
-        <span>⚠ CONTACT DETAILS SHARED ARE STRICTLY FOR ITEM RETURN PURPOSES ONLY ⚠</span>
+<!-- Warning Banner -->
+<div class="warning-banner">
+  ⚠ CONTACT DETAILS SHARED ARE STRICTLY FOR ITEM RETURN PURPOSES ONLY ⚠
+</div>
+
+<!-- Header -->
+<header class="page-header">
+  <h1>Report Found Item</h1>
+  <p>Help return lost items to their owners</p>
+</header>
+
+<!-- Navigation -->
+<nav class="main-nav">
+  <a href="index.html" class="nav-link">🏠 Home</a>
+  <a href="lost.html" class="nav-link">📝 Post Lost Item</a>
+  <a href="announcement.html" class="nav-link">📢 Announcements</a>
+</nav>
+
+<!-- Main Content -->
+<main class="page-content">
+  <!-- Found Item Form -->
+  <section class="form-container">
+    <h2>🔍 Report Found Item</h2>
+    
+    <!-- Image Upload -->
+    <div class="image-upload-area">
+      <label class="upload-label">Upload Images (Max 2)</label>
+      <div class="image-slots">
+        <div class="image-slot" id="slot1" onclick="triggerImageUpload(0)">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Tap to add image</div>
+        </div>
+        <div class="image-slot" id="slot2" onclick="triggerImageUpload(1)">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Tap to add image</div>
+        </div>
+      </div>
+      <input type="file" id="imageInput" accept="image/*" style="display: none;" multiple>
     </div>
 
-    <!-- HEADER -->
-    <header>
-        <h1>Report Found Item</h1>
-        <p>Help return lost items to their owners</p>
-    </header>
+    <!-- Found Item Form -->
+    <form id="foundItemForm">
+      <div class="form-group">
+        <label class="form-label" for="itemName">Item Name *</label>
+        <input type="text" id="itemName" class="form-input" 
+               placeholder="e.g., Black Wallet, Apple AirPods, Student ID Card" 
+               required>
+      </div>
 
-    <!-- NAVIGATION -->
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="lost.html">Post Lost Item</a>
-        <a href="announcement.html">Announcements</a>
-    </nav>
+      <div class="form-group">
+        <label class="form-label" for="description">Description *</label>
+        <textarea id="description" class="form-textarea" 
+                  placeholder="Describe the item in detail (color, brand, condition, any identifying marks)" 
+                  required></textarea>
+      </div>
 
-    <!-- MAIN CONTENT -->
-    <main>
-        <div class="form-container">
-            <h2>Found Item Details</h2>
-            
-            <!-- IMAGE UPLOAD -->
-            <div class="image-upload-section">
-                <h3>Upload Images (Max 2)</h3>
-                <div class="image-slots">
-                    <div class="image-box" id="slot1">
-                        <div class="placeholder">Click to add image</div>
-                        <button class="remove-btn" onclick="removeImage(0)">×</button>
-                    </div>
-                    <div class="image-box" id="slot2">
-                        <div class="placeholder">Click to add image</div>
-                        <button class="remove-btn" onclick="removeImage(1)">×</button>
-                    </div>
-                </div>
-                <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
-            </div>
+      <div class="form-group">
+        <label class="form-label" for="location">Location Found *</label>
+        <input type="text" id="location" class="form-input" 
+               placeholder="e.g., Library Entrance, Science Block Corridor, Cafeteria Table 5" 
+               required>
+      </div>
 
-            <!-- FORM -->
-            <form id="foundForm">
-                <div class="form-group">
-                    <label for="itemName">Item Name *</label>
-                    <input type="text" id="itemName" required placeholder="Describe what you found">
-                </div>
+      <div class="form-group">
+        <label class="form-label" for="dateFound">Date Found *</label>
+        <input type="date" id="dateFound" class="form-input" required>
+      </div>
 
-                <div class="form-group">
-                    <label for="category">Category *</label>
-                    <select id="category" required>
-                        <option value="">Select Category</option>
-                        <option value="electronics">Electronics</option>
-                        <option value="documents">Documents</option>
-                        <option value="clothing">Clothing</option>
-                        <option value="accessories">Accessories</option>
-                        <option value="stationery">Stationery</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
+      <div class="form-group">
+        <label class="form-label" for="contact">Your Contact Information *</label>
+        <input type="text" id="contact" class="form-input" 
+               placeholder="Phone number or email address where owner can reach you" 
+               required>
+      </div>
 
-                <div class="form-group">
-                    <label for="description">Description *</label>
-                    <textarea id="description" required 
-                        placeholder="Detailed description of the found item"></textarea>
-                </div>
+      <button type="submit" class="submit-button">
+        📤 Submit Found Item Report
+      </button>
+    </form>
+  </section>
 
-                <div class="form-group">
-                    <label for="location">Location Found *</label>
-                    <input type="text" id="location" required 
-                        placeholder="Where did you find this item?">
-                </div>
+  <!-- Posted Found Items -->
+  <section class="posted-items-section">
+    <h2 class="section-title">📋 Recently Found Items</h2>
+    <div class="items-list" id="postedItems">
+      <!-- Items will be displayed here by JavaScript -->
+    </div>
+  </section>
+</main>
 
-                <div class="form-group">
-                    <label for="dateFound">Date Found *</label>
-                    <input type="date" id="dateFound" required max="<?php echo date('Y-m-d'); ?>">
-                </div>
+<script>
+// Global variables
+let foundImages = [null, null]; // Fixed: Initialize as array with 2 null values
+let currentSlotIndex = 0;
+const imageInput = document.getElementById('imageInput');
 
-                <div class="form-group">
-                    <label for="contact">Your Contact Information *</label>
-                    <input type="text" id="contact" required 
-                        placeholder="Phone number or email address">
-                    <small class="hint">Will be partially hidden for privacy</small>
-                </div>
+// Initialize the page
+document.addEventListener('DOMContentLoaded', () => {
+  // Set default date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('dateFound').value = today;
+  
+  // Load existing found items
+  displayFoundItems();
+});
 
-                <div class="form-group">
-                    <label for="storageLocation">Current Storage Location</label>
-                    <input type="text" id="storageLocation" 
-                        placeholder="Where is the item currently kept?">
-                </div>
+// Trigger image upload for specific slot
+function triggerImageUpload(slotIndex) {
+  currentSlotIndex = slotIndex;
+  imageInput.click();
+}
 
-                <div class="form-actions">
-                    <button type="button" class="btn-secondary" onclick="window.location.href='index.html'">
-                        Cancel
-                    </button>
-                    <button type="submit" class="btn-primary">
-                        Submit Found Item Report
-                    </button>
-                </div>
-            </form>
+// Handle image selection
+imageInput.addEventListener('change', function(e) {
+  const files = Array.from(e.target.files);
+  
+  // Check if slot already has image
+  if (foundImages[currentSlotIndex]) {
+    alert('This slot already has an image. Please remove it first or use the other slot.');
+    imageInput.value = '';
+    return;
+  }
+  
+  if (files.length > 0) {
+    const file = files[0];
+    
+    // Check file size (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Image size should be less than 5MB');
+      imageInput.value = '';
+      return;
+    }
+    
+    // Check file type
+    if (!file.type.startsWith('image/')) {
+      alert('Please select an image file');
+      imageInput.value = '';
+      return;
+    }
+    
+    // Preview image
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      foundImages[currentSlotIndex] = event.target.result;
+      updateImageSlot(currentSlotIndex);
+    };
+    reader.readAsDataURL(file);
+  }
+  
+  imageInput.value = '';
+});
+
+// Update image slot display
+function updateImageSlot(slotIndex) {
+  const slot = document.getElementById(`slot${slotIndex + 1}`);
+  const imageData = foundImages[slotIndex];
+  
+  if (imageData) {
+    slot.innerHTML = '';
+    slot.classList.add('has-image');
+    
+    // Create image element
+    const img = document.createElement('img');
+    img.src = imageData;
+    img.alt = 'Uploaded image';
+    
+    // Create remove button
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove-image';
+    removeBtn.innerHTML = '×';
+    removeBtn.onclick = function(e) {
+      e.stopPropagation();
+      foundImages[slotIndex] = null;
+      updateImageSlot(slotIndex);
+    };
+    
+    slot.appendChild(img);
+    slot.appendChild(removeBtn);
+  } else {
+    slot.classList.remove('has-image');
+    slot.innerHTML = `
+      <div class="upload-icon">📷</div>
+      <div class="upload-text">Tap to add image</div>
+    `;
+  }
+}
+
+// Handle form submission
+document.getElementById('foundItemForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  // Get form values
+  const itemName = document.getElementById('itemName').value.trim();
+  const description = document.getElementById('description').value.trim();
+  const location = document.getElementById('location').value.trim();
+  const dateFound = document.getElementById('dateFound').value;
+  const contact = document.getElementById('contact').value.trim();
+  
+  // Validate form
+  if (!itemName || !description || !location || !dateFound || !contact) {
+    alert('Please fill in all required fields');
+    return;
+  }
+  
+  // Filter out null images
+  const filteredImages = foundImages.filter(img => img !== null);
+  
+  // Prepare item data
+  const foundItem = {
+    id: Date.now(), // Unique ID based on timestamp
+    name: itemName,
+    description: description,
+    location: location,
+    date: dateFound,
+    contact: contact,
+    images: filteredImages,
+    timestamp: new Date().toISOString(),
+    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    datePosted: new Date().toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    })
+  };
+  
+  // Save to localStorage
+  saveFoundItem(foundItem);
+  
+  // Reset form
+  this.reset();
+  foundImages = [null, null];
+  updateImageSlot(0);
+  updateImageSlot(1);
+  
+  // Set default date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('dateFound').value = today;
+  
+  // Show success message
+  alert('✅ Found item reported successfully! The owner can now contact you.');
+  
+  // Refresh displayed items
+  displayFoundItems();
+});
+
+// Save found item to localStorage
+function saveFoundItem(item) {
+  try {
+    const foundItems = JSON.parse(localStorage.getItem('foundItems')) || [];
+    foundItems.unshift(item); // Add new item at beginning
+    localStorage.setItem('foundItems', JSON.stringify(foundItems));
+    console.log('Item saved to localStorage:', item);
+  } catch (error) {
+    console.error('Error saving to localStorage:', error);
+    alert('Error saving item. Please try again.');
+  }
+}
+
+// Display found items from localStorage
+function displayFoundItems() {
+  const container = document.getElementById('postedItems');
+  
+  try {
+    const foundItems = JSON.parse(localStorage.getItem('foundItems')) || [];
+    
+    console.log('Loaded found items:', foundItems);
+    
+    if (foundItems.length === 0) {
+      container.innerHTML = `
+        <div class="empty-message">
+          <p>No found items have been reported yet. Help someone find their lost item!</p>
         </div>
-
-        <!-- SUBMITTED ITEMS -->
-        <div class="submitted-items">
-            <h2>Recently Found Items</h2>
-            <div id="foundItemsList"></div>
+      `;
+      return;
+    }
+    
+    // Clear container
+    container.innerHTML = '';
+    
+    // Display each item
+    foundItems.forEach(item => {
+      const itemCard = document.createElement('div');
+      itemCard.className = 'item-card';
+      
+      // Format date
+      let formattedDate = item.date;
+      try {
+        formattedDate = new Date(item.date).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+      } catch (e) {
+        formattedDate = item.date || 'Date not specified';
+      }
+      
+      // Format time ago
+      const timeAgo = getTimeAgo(item.timestamp);
+      
+      // Create images HTML if available
+      let imagesHTML = '';
+      if (item.images && item.images.length > 0) {
+        imagesHTML = `
+          <div class="item-images">
+            ${item.images.map(img => 
+              `<img src="${img}" alt="Found item image" loading="lazy">`
+            ).join('')}
+          </div>
+        `;
+      }
+      
+      itemCard.innerHTML = `
+        <div class="item-header">
+          <h3 class="item-title">${item.name || 'Unnamed Item'}</h3>
+          <span class="item-time">${timeAgo}</span>
         </div>
-    </main>
+        
+        <div class="item-details">
+          <div class="detail-item">
+            <span class="detail-label">Description</span>
+            <span class="detail-value">${item.description || 'No description'}</span>
+          </div>
+          
+          <div class="detail-item">
+            <span class="detail-label">Location Found</span>
+            <span class="detail-value">${item.location || 'Location not specified'}</span>
+          </div>
+          
+          <div class="detail-item">
+            <span class="detail-label">Date Found</span>
+            <span class="detail-value">${formattedDate}</span>
+          </div>
+          
+          <div class="detail-item">
+            <span class="detail-label">Contact Information</span>
+            <span class="detail-value">${item.contact || 'Contact not provided'}</span>
+          </div>
+        </div>
+        
+        ${imagesHTML}
+        
+        <div class="item-time" style="margin-top: 15px; font-size: 13px;">
+          📅 Reported on ${item.datePosted || 'Unknown date'} at ${item.time || 'Unknown time'}
+        </div>
+      `;
+      
+      container.appendChild(itemCard);
+    });
+  } catch (error) {
+    console.error('Error loading found items:', error);
+    container.innerHTML = `
+      <div class="empty-message">
+        <p>Error loading found items. Please refresh the page.</p>
+      </div>
+    `;
+  }
+}
 
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2026 Lost & Found Campus | Kirinyaga University</p>
-    </footer>
-
-    <!-- NOTIFICATION AREA -->
-    <div id="notification-area"></div>
-
-    <!-- SCRIPTS -->
-    <script src="js/main.js"></script>
-    <script src="js/found.js"></script>
+// Helper function to calculate time ago
+function getTimeAgo(timestamp) {
+  if (!timestamp) return 'Recently';
+  
+  try {
+    const now = new Date();
+    const past = new Date(timestamp);
+    
+    if (isNaN(past.getTime())) return 'Invalid date';
+    
+    const diffMs = now - past;
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
+    
+    if (diffMins < 1) return 'Just now';
+    if (diffMins < 60) return `${diffMins} min${diffMins !== 1 ? 's' : ''} ago`;
+    if (diffHours < 24) return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
+    if (diffDays < 7) return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
+    
+    return past.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric'
+    });
+  } catch (e) {
+    return 'Recently';
+  }
+}
+</script>
 </body>
 </html>
